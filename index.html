@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFIQ AI SIGNAL PRO</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #080d17;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 15px;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+}
+
+.header {
+    text-align: center;
+    padding: 22px 10px;
+    border: 1px solid #26364d;
+    border-radius: 15px;
+    background: #111c2d;
+    margin-bottom: 15px;
+}
+
+.header h1 {
+    color: #00e5a0;
+    font-size: 23px;
+}
+
+.header p {
+    color: #9baec5;
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+.card {
+    background: #111c2d;
+    border: 1px solid #26364d;
+    border-radius: 13px;
+    padding: 17px;
+    margin-bottom: 14px;
+}
+
+.title {
+    color: #00e5a0;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 14px;
+}
+
+.price {
+    font-size: 30px;
+    font-weight: bold;
+    text-align: center;
+    margin: 12px 0;
+}
+
+.status {
+    text-align: center;
+    font-size: 12px;
+    color: #ffbb45;
+}
+
+.direction {
+    text-align: center;
+    font-size: 25px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.bull {
+    color: #00e5a0;
+}
+
+.bear {
+    color: #ff5364;
+}
+
+.wait {
+    color: #ffbb45;
+}
+
+.side {
+    color: #9daec4;
+}
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #26364d;
+    padding: 10px 0;
+    font-size: 13px;
+}
+
+.info span:last-child {
+    font-weight: bold;
+}
+
+.signal {
+    text-align: center;
+    font-size: 27px;
+    font-weight: bold;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 9px;
+    background: #0a1422;
+}
+
+.buy {
+    color: #00e5a0;
+}
+
+.sell {
+    color: #ff5364;
+}
+
+.waiting {
+    color: #ffbb45;
+}
+
+.explanation {
+    color: #b5c4d8;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+
+button {
+    width: 100%;
+    border: none;
+    border-radius: 9px;
+    background: #00b987;
+    color: #06130f;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.footer {
+    text-align: center;
+    color: #71839b;
+    font-size: 11px;
+    padding: 20px 5px;
+}
+
+.small {
+    font-size: 11px;
+    color: #879ab2;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+    <h1>AFIQ AI SIGNAL PRO</h1>
+    <p>SCALPING • INTRADAY • MARKET DIRECTION</p>
+    <p>XAUUSD GOLD ANALYSIS SYSTEM</p>
+</div>
+
+<div class="card">
+
+    <div class="title">LIVE GOLD PRICE</div>
+
+    <div class="price" id="price">LOADING...</div>
+
+    <div class="status" id="connection">
+        CONNECTING TO MARKET...
+    </div>
+
+    <div class="info">
+        <span>Market</span>
+        <span>XAUUSD</span>
+    </div>
+
+    <div class="info">
+        <span>Data Provider</span>
+        <span>iTick</span>
+    </div>
+
+    <div class="info">
+        <span>Last Update</span>
+        <span id="updated">--</span>
+    </div>
+
+</div>
+
+
+<!-- MARKET DIRECTION -->
+
+<div class="card">
+
+    <div class="title">AI MARKET DIRECTION</div>
+
+    <div class="direction wait" id="direction">
+        ANALYZING...
+    </div>
+
+    <div class="info">
+        <span>H4 Trend</span>
+        <span id="h4trend">WAIT</span>
+    </div>
+
+    <div class="info">
+        <span>H1 Trend</span>
+        <span id="h1trend">WAIT</span>
+    </div>
+
+    <div class="info">
+        <span>Trend Strength</span>
+        <span id="strength">--</span>
+    </div>
+
+    <div class="explanation" id="directionText">
+        Waiting for market analysis.
+    </div>
+
+</div>
+
+
+<!-- SCALPING -->
+
+<div class="card">
+
+    <div class="title">AI SCALPING SIGNAL</div>
+
+    <div class="signal waiting" id="scalpSignal">
+        WAIT
+    </div>
+
+    <div class="info">
+        <span>Timeframe</span>
+        <span>M1 / M5 / M15</span>
+    </div>
+
+    <div class="info">
+        <span>M1 Trend</span>
+        <span id="m1trend">--</span>
+    </div>
+
+    <div class="info">
+        <span>M5 Trend</span>
+        <span id="m5trend">--</span>
+    </div>
+
+    <div class="info">
+        <span>M15 Trend</span>
+        <span id="m15trend">--</span>
+    </div>
+
+    <div class="info">
+        <span>Entry</span>
+        <span id="scalpEntry">--</span>
+    </div>
+
+    <div class="info">
+        <span>Stop Loss</span>
+        <span id="scalpSL">--</span>
+    </div>
+
+    <div class="info">
+        <span>Take Profit 1</span>
+        <span id="scalpTP1">--</span>
+    </div>
+
+    <div class="info">
+        <span>Take Profit 2</span>
+        <span id="scalpTP2">--</span>
+    </div>
+
+    <div class="explanation" id="scalpText">
+        Waiting for scalping confirmation.
+    </div>
+
+</div>
+
+
+<!-- INTRADAY -->
+
+<div class="card">
+
+    <div class="title">AI INTRADAY SIGNAL</div>
+
+    <div class="signal waiting" id="intraSignal">
+        WAIT
+    </div>
+
+    <div class="info">
+        <span>Timeframe</span>
+        <span>M15 / H1 / H4</span>
+    </div>
+
+    <div class="info">
+        <span>M15 Trend</span>
+        <span id="im15">--</span>
+    </div>
+
+    <div class="info">
+        <span>H1 Trend</span>
+        <span id="ih1">--</span>
+    </div>
+
+    <div class="info">
+        <span>H4 Trend</span>
+        <span id="ih4">--</span>
+    </div>
+
+    <div class="info">
+        <span>Entry</span>
+        <span id="intraEntry">--</span>
+    </div>
+
+    <div class="info">
+        <span>Stop Loss</span>
+        <span id="intraSL">--</span>
+    </div>
+
+    <div class="info">
+        <span>Take Profit 1</span>
+        <span id="intraTP1">--</span>
+    </div>
+
+    <div class="info">
+        <span>Take Profit 2</span>
+        <span id="intraTP2">--</span>
+    </div>
+
+    <div class="explanation" id="intraText">
+        Waiting for intraday confirmation.
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <div class="title">AI SYSTEM STATUS</div>
+
+    <div class="info">
+        <span>Market Data</span>
+        <span id="dataStatus">WAITING</span>
+    </div>
+
+    <div class="info">
+        <span>Analysis Engine</span>
+        <span id="engineStatus">READY</span>
+    </div>
+
+    <div class="info">
+        <span>Next Refresh</span>
+        <span id="countdown">65s</span>
+    </div>
+
+    <button onclick="startAnalysis()">
+        REFRESH ANALYSIS
+    </button>
+
+</div>
+
+
+<div class="footer">
+    AFIQ AI SIGNAL PRO<br>
+    SCALPING & INTRADAY SYSTEM<br><br>
+    Analysis only. Manual trading required.
+</div>
+
+</div>
+
+
+<script>
+
+// =====================================
+// API CONFIGURATION
+// =====================================
+
+const API_TOKEN = "MASUKKAN_API_TOKEN_ANDA";
+
+const API_URL = "https://api.itick.org";
+
+const SYMBOL = "XAUUSD";
+
+const REGION = "GB";
+
+const REFRESH_TIME = 65;
+
+
+// =====================================
+// GLOBAL DATA
+// =====================================
+
+let market = {};
+
+let currentPrice = null;
+
+let countdownValue = REFRESH_TIME;
+
+
+// =====================================
+// API CONNECTION
+// =====================================
+
+async function getCandles(kType) {
+
+    const url =
+    `${API_URL}/forex/kline?region=${REGION}&code=${SYMBOL}&kType=${kType}&limit=150`;
+
+    const response = await fetch(url, {
+        method: "GET",
+        headers: {
+            "accept": "application/json",
+            "token": API_TOKEN
+        }
+    });
+
+    if (!response.ok) {
+        throw new Error("API connection failed");
+    }
+
+    const json = await response.json();
+
+    if (json.code !== 0 || !Array.isArray(json.data)) {
+        throw new Error(json.msg || "Invalid market data");
+    }
+
+    return json.data
+        .map(c => ({
+            time: Number(c.t),
+            open: Number(c.o),
+            high: Number(c.h),
+            low: Number(c.l),
+            close: Number(c.c)
+        }))
+        .filter(c =>
+            Number.isFinite(c.close) &&
+            Number.isFinite(c.open) &&
+            Number.isFinite(c.high) &&
+            Number.isFinite(c.low)
+        )
+        .sort((a,b) => a.time - b.time);
+}
+
+
+// =====================================
+// INDICATORS
+// =====================================
+
+function EMA(data, period) {
+
+    if (data.length < period) return null;
+
+    const multiplier = 2 / (period + 1);
+
+    let ema = data
+        .slice(0, period)
+        .reduce((a,b) => a + b.close, 0) / period;
+
+    for (let i = period; i < data.length; i++) {
+
+        ema =
+        (data[i].close - ema) * multiplier + ema;
+
+    }
+
+    return ema;
+}
+
+
+function RSI(data, period = 14) {
+
+    if (data.length < period + 1) return 50;
+
+    let gains = 0;
+    let losses = 0;
+
+    const start = data.length - period;
+
+    for (let i = start; i < data.length; i++) {
+
+        const change =
+        data[i].close - data[i-1].close;
+
+        if (change > 0) gains += change;
+        else losses += Math.abs(change);
+
+    }
+
+    if (losses === 0) return 100;
+
+    const rs = gains / losses;
+
+    return 100 - (100 / (1 + rs));
+}
+
+
+function ATR(data, period = 14) {
+
+    if (data.length < period + 1) return 0;
+
+    let total = 0;
+
+    for (let i = data.length - period; i < data.length; i++) {
+
+        const previous = data[i-1].close;
+
+        const tr = Math.max(
+            data[i].high - data[i].low,
+            Math.abs(data[i].high - previous),
+            Math.abs(data[i].low - previous)
+        );
+
+        total += tr;
+
+    }
+
+    return total / period;
+}
+
+
+// =====================================
+// MARKET ANALYSIS
+// =====================================
+
+function analyze(data) {
+
+    if (!data || data.length < 60) {
+
+        return {
+            trend: "WAIT",
+            strength: 0,
+            rsi: 50,
+            atr: 0,
+            price: null,
+            confirmation: false
+        };
+
+    }
+
+    const ema20 = EMA(data, 20);
+    const ema50 = EMA(data, 50);
+    const ema200 = EMA(data, 200);
+
+    const rsi = RSI(data);
+
+    const atr = ATR(data);
+
+    const last = data[data.length - 1];
+
+    const previous = data[data.length - 2];
+
+    const bullish =
+        last.close > ema20 &&
+        ema20 > ema50 &&
+        ema50 > ema200;
+
+    const bearish =
+        last.close < ema20 &&
+        ema20 < ema50 &&
+        ema50 < ema200;
+
+    let trend = "SIDEWAYS";
+
+    if (bullish) trend = "BULLISH";
+
+    if (bearish) trend = "BEARISH";
+
+    const candleBull =
+        last.close > last.open &&
+        last.close > previous.close;
+
+    const candleBear =
+        last.close < last.open &&
+        last.close < previous.close;
+
+    let strength = 0;
+
+    if (bullish || bearish) strength += 40;
+
+    if (bullish && rsi > 50 && rsi < 75) strength += 30;
+
+    if (bearish && rsi < 50 && rsi > 25) strength += 30;
+
+    if (bullish && candleBull) strength += 30;
+
+    if (bearish && candleBear) strength += 30;
+
+    return {
+        trend,
+        strength,
+        rsi,
+        atr,
+        price: last.close,
+        candleBull,
+        candleBear,
+        confirmation: candleBull || candleBear
+    };
+
+}
+
+
+// =====================================
+// MULTI TIMEFRAME DIRECTION
+// =====================================
+
+function getDirection(h4, h1) {
+
+    if (
+        h4.trend === "BULLISH" &&
+        h1.trend === "BULLISH"
+    ) return "BULLISH";
+
+    if (
+        h4.trend === "BEARISH" &&
+        h1.trend === "BEARISH"
+    ) return "BEARISH";
+
+    if (
+        h4.trend === "SIDEWAYS" &&
+        h1.trend === "SIDEWAYS"
+    ) return "SIDEWAYS";
+
+    return "WAIT";
+
+}
+
+
+// =====================================
+// SIGNAL GENERATOR
+// =====================================
+
+function generateSignal(a, b, c, mode) {
+
+    const bullish =
+        a.trend === "BULLISH" &&
+        b.trend === "BULLISH" &&
+        c.trend === "BULLISH";
+
+    const bearish =
+        a.trend === "BEARISH" &&
+        b.trend === "BEARISH" &&
+        c.trend === "BEARISH";
+
+    let signal = "WAIT";
+
+    let reason = "Menunggu pengesahan trend dan momentum.";
+
+    let price = c.price;
+
+    let atr = c.atr;
+
+    if (bullish && a.rsi < 75 && a.rsi > 50 &&
+        b.rsi > 50 && c.candleBull &&
+        c.strength >= 40) {
+
+        signal = "BUY";
+
+        reason =
+        "Trend bullish selari. Momentum positif dan candle confirmation diterima.";
+
+    }
+
+    else if (bearish && a.rsi > 25 && a.rsi < 50 &&
+        b.rsi < 50 && c.candleBear &&
+        c.strength >= 40) {
+
+        signal = "SELL";
+
+        reason =
+        "Trend bearish selari. Momentum negatif dan candle confirmation diterima.";
+
+    }
+
+    if (!price || !atr || signal === "WAIT") {
+
+        return {
+            signal: "WAIT",
+            entry: null,
+            sl: null,
+            tp1: null,
+            tp2: null,
+            reason
+        };
+
+    }
+
+    const multiplier = mode === "SCALPING" ? 1.2 : 1.8;
+
+    const risk = atr * multiplier;
+
+    let sl, tp1, tp2;
+
+    if (signal === "BUY") {
+
+        sl = price - risk;
+
+        tp1 = price + risk;
+
+        tp2 = price + risk * 2;
+
+    } else {
+
+        sl = price + risk;
+
+        tp1 = price - risk;
+
+        tp2 = price - risk * 2;
+
+    }
+
+    return {
+        signal,
+        entry: price,
+        sl,
+        tp1,
+        tp2,
+        reason
+    };
+
+}
+
+
+// =====================================
+// DISPLAY FUNCTIONS
+// =====================================
+
+function displayTrend(id, value) {
+
+    const el = document.getElementById(id);
+
+    el.innerText = value;
+
+    el.className = "";
+
+    if (value === "BULLISH") el.classList.add("bull");
+
+    else if (value === "BEARISH") el.classList.add("bear");
+
+    else el.classList.add("wait");
+
+}
+
+
+function displaySignal(prefix, result) {
+
+    const signal = document.getElementById(prefix + "Signal");
+
+    signal.innerText = result.signal;
+
+    signal.className = "signal";
+
+    if (result.signal === "BUY") signal.classList.add("buy");
+
+    else if (result.signal === "SELL") signal.classList.add("sell");
+
+    else signal.classList.add("waiting");
+
+    const format = value =>
+        value == null ? "--" : Number(value).toFixed(2);
+
+    document.getElementById(prefix + "Entry").innerText =
+        format(result.entry);
+
+    document.getElementById(prefix + "SL").innerText =
+        format(result.sl);
+
+    document.getElementById(prefix + "TP1").innerText =
+        format(result.tp1);
+
+    document.getElementById(prefix + "TP2").innerText =
+        format(result.tp2);
+
+    document.getElementById(prefix + "Text").innerText =
+        result.reason;
+
+}
+
+
+// =====================================
+// MAIN ANALYSIS ENGINE
+// =====================================
+
+async function startAnalysis() {
+
+    const connection =
+    document.getElementById("connection");
+
+    document.getElementById("engineStatus").innerText =
+        "ANALYZING";
+
+    document.getElementById("dataStatus").innerText =
+        "FETCHING DATA";
+
+    connection.innerText = "CONNECTING TO ITICK...";
+
+    try {
+
+        if (
+            !API_TOKEN ||
+            API_TOKEN === "MASUKKAN_API_TOKEN_ANDA"
+        ) {
+
+            throw new Error("API TOKEN BELUM DIMASUKKAN");
+
+        }
+
+        // 5 API requests per analysis cycle.
+
+        const results = await Promise.all([
+
+            getCandles(1),
+
+            getCandles(2),
+
+            getCandles(3),
+
+            getCandles(5),
+
+            getCandles(7)
+
+        ]);
+
+        const m1 = analyze(results[0]);
+
+        const m5 = analyze(results[1]);
+
+        const m15 = analyze(results[2]);
+
+        const h1 = analyze(results[3]);
+
+        const h4 = analyze(results[4]);
+
+        market = {m1,m5,m15,h1,h4};
+
+        currentPrice = m1.price;
+
+        // PRICE
+
+        document.getElementById("price").innerText =
+            "$" + currentPrice.toFixed(2);
+
+        document.getElementById("updated").innerText =
+            new Date().toLocaleTimeString();
+
+        connection.innerText = "● LIVE DATA CONNECTED";
+
+        connection.style.color = "#00e5a0";
+
+
+        // MARKET DIRECTION
+
+        const direction = getDirection(h4,h1);
+
+        displayTrend("direction",direction);
+
+        displayTrend("h4trend",h4.trend);
+
+        displayTrend("h1trend",h1.trend);
+
+        let strength =
+        Math.round((h4.strength + h1.strength) / 2);
+
+        document.getElementById("strength").innerText =
+            strength + "%";
+
+        document.getElementById("directionText").innerText =
+            "Market direction berdasarkan keselarasan trend H4 dan H1. " +
+            "H4: " + h4.trend +
+            ". H1: " + h1.trend +
+            ". Arah keseluruhan: " + direction + ".";
+
+
+        // SCALPING
+
+        displayTrend("m1trend",m1.trend);
+
+        displayTrend("m5trend",m5.trend);
+
+        displayTrend("m15trend",m15.trend);
+
+        const scalp = generateSignal(
+            m1,
+            m5,
+            m15,
+            "SCALPING"
+        );
+
+        displaySignal("scalp",scalp);
+
+
+        // INTRADAY
+
+        displayTrend("im15",m15.trend);
+
+        displayTrend("ih1",h1.trend);
+
+        displayTrend("ih4",h4.trend);
+
+        const intra = generateSignal(
+            m15,
+            h1,
+            h4,
+            "INTRADAY"
+        );
+
+        displaySignal("intra",intra);
+
+
+        document.getElementById("dataStatus").innerText =
+            "CONNECTED";
+
+        document.getElementById("engineStatus").innerText =
+            "ACTIVE";
+
+    }
+
+    catch(error) {
+
+        console.error(error);
+
+        connection.innerText =
+            "● DATA CONNECTION ERROR";
+
+        connection.style.color = "#ff5364";
+
+        document.getElementById("dataStatus").innerText =
+            "DISCONNECTED";
+
+        document.getElementById("engineStatus").innerText =
+            "ERROR";
+
+        document.getElementById("direction").innerText =
+            "WAIT";
+
+        document.getElementById("directionText").innerText =
+            error.message;
+
+        document.getElementById("scalpText").innerText =
+            "Data belum mencukupi. Tiada signal dikeluarkan.";
+
+        document.getElementById("intraText").innerText =
+            "Data belum mencukupi. Tiada signal dikeluarkan.";
+
+    }
+
+}
+
+
+// =====================================
+// AUTOMATIC REFRESH
+// =====================================
+
+function startTimer() {
+
+    setInterval(() => {
+
+        countdownValue--;
+
+        document.getElementById("countdown").innerText =
+            countdownValue + "s";
+
+        if (countdownValue <= 0) {
+
+            countdownValue = REFRESH_TIME;
+
+            startAnalysis();
+
+        }
+
+    },1000);
+
+}
+
+
+// =====================================
+// START SYSTEM
+// =====================================
+
+startAnalysis();
+
+startTimer();
+
+</script>
+
+</body>
+</html>
